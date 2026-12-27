@@ -1,0 +1,4 @@
+user backend
+topic read devices/+/telemetry
+
+pattern write devices/%u/telemetry
