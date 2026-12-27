@@ -1,0 +1,103 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1140 660" width="1140" height="660" role="img" aria-labelledby="t d" font-family="Helvetica, Arial, sans-serif" font-size="15" fill="#1f2937">
+  <title id="t">Architecture of the IoT Mini PKI</title>
+  <desc id="d">The device sends a CSR to the EST server, which has it signed by step-ca and returns the certificate. The device then sends telemetry to the backend through mosquitto. pki-init and provision supply keys, certificates and passwords beforehand.</desc>
+  <defs>
+    <marker id="iot" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#0f766e"/></marker>
+    <marker id="pki" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#7c3aed"/></marker>
+    <marker id="vol" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#6b7280"/></marker>
+  </defs>
+
+  <rect width="1140" height="660" fill="#ffffff"/>
+
+  <!-- Legend -->
+  <g stroke-width="2.5" fill="none">
+    <path d="M480 50H530" stroke="#0f766e" marker-end="url(#iot)"/>
+    <path d="M480 78H530" stroke="#7c3aed" marker-end="url(#pki)"/>
+    <path d="M480 106H530" stroke="#6b7280" stroke-width="2" stroke-dasharray="6 5" marker-end="url(#vol)"/>
+  </g>
+  <g font-size="14">
+    <text x="544" y="55">Network iot-net</text>
+    <text x="544" y="83">Network pki-net</text>
+    <text x="544" y="111">File via Docker volume (before operation)</text>
+  </g>
+
+  <!-- Services -->
+  <g stroke-width="2">
+    <g fill="#f3f4f6" stroke="#6b7280">
+      <rect x="40" y="40" width="220" height="76" rx="8"/>
+      <rect x="480" y="370" width="620" height="70" rx="8"/>
+    </g>
+    <g fill="#f0fdfa" stroke="#0f766e">
+      <rect x="40" y="190" width="220" height="430" rx="8"/>
+      <rect x="480" y="530" width="220" height="90" rx="8"/>
+      <rect x="880" y="530" width="220" height="90" rx="8"/>
+    </g>
+    <rect x="480" y="190" width="220" height="90" rx="8" fill="#eff6ff" stroke="#1d4ed8"/>
+    <rect x="880" y="190" width="220" height="90" rx="8" fill="#f5f3ff" stroke="#7c3aed"/>
+  </g>
+  <g text-anchor="middle" font-weight="bold" font-size="18">
+    <text x="150" y="73">provision</text>
+    <text x="150" y="400">device</text>
+    <text x="590" y="230">est-server</text>
+    <text x="990" y="230">step-ca</text>
+    <text x="790" y="400">pki-init</text>
+    <text x="590" y="570">mosquitto</text>
+    <text x="990" y="570">backend</text>
+  </g>
+  <g text-anchor="middle" font-size="14">
+    <text x="150" y="97">runs once, no network</text>
+    <text x="150" y="424">sensor-001</text>
+    <text x="590" y="254">Registration authority (RA)</text>
+    <text x="990" y="254">Certificate authority (CA)</text>
+    <text x="790" y="424">runs once, sets up the PKI</text>
+    <text x="590" y="594">MQTT broker</text>
+    <text x="990" y="594">Receiver</text>
+  </g>
+
+  <!-- Network connections -->
+  <g stroke-width="2.5" fill="none">
+    <g stroke="#0f766e" marker-end="url(#iot)">
+      <path d="M261 218H478"/>
+      <path d="M479 252H262"/>
+      <path d="M261 575H478"/>
+      <path d="M701 575H878"/>
+    </g>
+    <g stroke="#7c3aed" marker-end="url(#pki)">
+      <path d="M701 218H878"/>
+      <path d="M879 252H702"/>
+    </g>
+  </g>
+  <g text-anchor="middle" font-size="14">
+    <text x="370" y="208"><tspan font-weight="bold">A</tspan> CSR, one-time password</text>
+    <text x="370" y="273"><tspan font-weight="bold">D</tspan> Certificate</text>
+    <text x="370" y="565"><tspan font-weight="bold">E</tspan> Telemetry</text>
+    <text x="790" y="208"><tspan font-weight="bold">B</tspan> CSR, Token</text>
+    <text x="790" y="273"><tspan font-weight="bold">C</tspan> Certificate</text>
+    <text x="790" y="565"><tspan font-weight="bold">F</tspan> Telemetry</text>
+  </g>
+  <g text-anchor="middle" font-size="13" fill="#4b5563">
+    <text x="370" y="293">HTTPS, port 8443</text>
+    <text x="790" y="293">HTTPS, port 9000</text>
+    <text x="370" y="597">MQTT with mTLS, port 8883</text>
+    <text x="790" y="597">MQTT with mTLS,</text>
+    <text x="790" y="614">port 8883</text>
+  </g>
+
+  <!-- Handover via volumes -->
+  <g stroke="#6b7280" stroke-width="2" stroke-dasharray="6 5" fill="none" marker-end="url(#vol)">
+    <path d="M150 117V188"/>
+    <path d="M479 405H262"/>
+    <path d="M590 369V282"/>
+    <path d="M990 369V282"/>
+    <path d="M590 441V528"/>
+    <path d="M990 441V528"/>
+  </g>
+  <g font-size="14">
+    <text x="162" y="158">Key, CSR</text>
+    <text x="370" y="395" text-anchor="middle">One-time password</text>
+    <text x="602" y="331">Password hash</text>
+    <text x="1002" y="331">CA key</text>
+    <text x="602" y="490">Certificate</text>
+    <text x="1002" y="490">Certificate</text>
+  </g>
+</svg>
